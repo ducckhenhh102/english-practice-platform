@@ -37,7 +37,7 @@ export function AdminOrdersPage() {
       <h2 style={{ margin: 0 }}>Đơn hàng</h2>
       <Alert>{err}</Alert>
       <Alert type="ok">{msg}</Alert>
-      <Card style={{ padding: 0 }}>
+      <Card className="ep-table-wrap" style={{ padding: 0 }}>
         <table className="ep-table">
           <thead><tr><th>Mã đơn</th><th>Người mua</th><th>Gói</th><th>Số tiền</th><th>Cổng</th><th>Trạng thái</th><th>Ngày</th><th>Thao tác</th></tr></thead>
           <tbody>
@@ -63,7 +63,7 @@ export function AdminOrdersPage() {
       </Card>
 
       <h2 style={{ margin: 0 }}>Nhật ký quản trị</h2>
-      <Card style={{ padding: 0 }}>
+      <Card className="ep-table-wrap" style={{ padding: 0 }}>
         <table className="ep-table">
           <thead><tr><th>Thời gian</th><th>Người thực hiện</th><th>Hành động</th><th>Đối tượng</th></tr></thead>
           <tbody>

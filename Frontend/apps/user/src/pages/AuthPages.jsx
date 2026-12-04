@@ -36,10 +36,11 @@ function GoogleSignInSection({ onSuccess, onError }) {
         },
       });
       boxRef.current.innerHTML = '';
+      const btnWidth = Math.min(356, Math.max(220, boxRef.current.clientWidth || 300));
       window.google.accounts.id.renderButton(boxRef.current, {
         theme: 'outline',
         size: 'large',
-        width: 356,
+        width: btnWidth,
         text: 'continue_with',
         locale: 'vi',
       });

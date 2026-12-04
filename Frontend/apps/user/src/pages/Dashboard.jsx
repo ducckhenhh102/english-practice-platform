@@ -158,7 +158,7 @@ function GuestLanding() {
           <Link to="/units"><Button variant="secondary" size="sm">Xem toàn bộ lộ trình →</Button></Link>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))', gap: 18 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 18 }}>
           {coreLevels.map((lv, i) => (
             <Card key={lv.code} hover className="ep-stack" style={{ justifyContent: 'space-between', borderTop: `4px solid ${lv.color}` }}>
               <div className="ep-stack" style={{ gap: 10 }}>
@@ -179,7 +179,7 @@ function GuestLanding() {
       </section>
 
       {/* Thử sức nhanh + TOEIC Online */}
-      <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 20 }}>
+      <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 20 }}>
         <Card className="ep-stack" style={{ gap: 14 }}>
           <span className="ep-badge ep-badge-primary" style={{ alignSelf: 'flex-start' }}>⚡ Chấm & giải thích tức thì</span>
           <h3 style={{ margin: 0, fontSize: 20 }}>Thử sức nhanh 1 câu ngữ pháp B1</h3>
@@ -386,7 +386,7 @@ export function DashboardPage() {
           <span className="ep-muted" style={{ fontSize: 13 }}>Hoàn thành từ vựng & ngữ pháp từng bậc để thăng cấp vững chắc</span>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))', gap: 18 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 18 }}>
           {coreProgress.map((lv) => {
             const meta = CEFR_LEVELS.find((c) => c.code === lv.level) || CEFR_LEVELS[0];
             return (
@@ -415,7 +415,7 @@ export function DashboardPage() {
       </section>
 
       {/* Thống kê trí nhớ SRS & Lịch sử bài làm / thi TOEIC */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 20 }}>
         <Card className="ep-stack" style={{ justifyContent: 'space-between', gap: 14 }}>
           <div className="ep-stack" style={{ gap: 10 }}>
             <div className="ep-between">

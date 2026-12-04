@@ -14,9 +14,13 @@ export function NavBar() {
   const { user, logout } = useAuth();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const menuRef = useRef(null);
 
-  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => {
+    setOpen(false);
+    setMobileOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const onDocClick = (e) => {
@@ -63,7 +67,8 @@ export function NavBar() {
           </nav>
         </div>
 
-        <div className="ep-row" style={{ gap: 10 }}>
+        {/* Desktop actions */}
+        <div className="ep-nav-desktop-actions">
           {user ? (
             <>
               {isStaff(user) && (
@@ -90,7 +95,69 @@ export function NavBar() {
             </>
           )}
         </div>
+
+        {/* Mobile compact bar actions + menu toggle */}
+        <div className="ep-nav-mobile-actions">
+          {user ? (
+            <Link to="/pricing">
+              <span className={`ep-badge ${hasPremium(user) ? 'ep-badge-premium' : 'ep-badge-primary'}`}>
+                {user.role === 'ADMIN' ? '⚡ Admin' : hasPremium(user) ? '★ Pro' : '★ Pro'}
+              </span>
+            </Link>
+          ) : (
+            <Link to="/login"><Button size="sm" variant="secondary">Đăng nhập</Button></Link>
+          )}
+          <button
+            type="button"
+            className="ep-nav-toggle"
+            aria-label="Mở menu điều hướng"
+            onClick={() => setMobileOpen((v) => !v)}
+          >
+            {mobileOpen ? '✕' : '☰'}
+          </button>
+        </div>
       </div>
+
+      {mobileOpen && (
+        <nav className="ep-nav-mobile-drawer">
+          <NavLink to="/" end>🏠 Tổng quan</NavLink>
+          <NavLink to="/units">🗺️ Lộ trình 100 Unit</NavLink>
+          <NavLink to="/exams">📝 Thi TOEIC (60 đề)</NavLink>
+          {user && <NavLink to="/review">🧠 Ôn tập SRS</NavLink>}
+
+          <div className="ep-muted" style={{ fontSize: 11.5, fontWeight: 700, padding: '6px 12px 2px', textTransform: 'uppercase' }}>
+            Kỹ năng
+          </div>
+          {SKILL_ITEMS.map((item) => (
+            <NavLink key={item.to} to={item.to}>{item.label}</NavLink>
+          ))}
+
+          <div style={{ borderTop: '1px solid var(--border)', marginTop: 6, paddingTop: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {user ? (
+              <>
+                {isStaff(user) && (
+                  <Link to={pathname.startsWith('/admin') ? '/' : '/admin'}>
+                    <Button style={{ width: '100%' }} size="sm" variant={pathname.startsWith('/admin') ? 'secondary' : 'primary'}>
+                      {pathname.startsWith('/admin') ? '← Về trang học' : '⚙️ Trang quản trị'}
+                    </Button>
+                  </Link>
+                )}
+                <div className="ep-between" style={{ padding: '4px 6px' }}>
+                  <Link to="/profile" style={{ fontWeight: 700, fontSize: 14, color: 'var(--text)', padding: 0 }}>
+                    👤 {user.displayName}
+                  </Link>
+                  <Button variant="secondary" size="sm" onClick={logout}>Đăng xuất</Button>
+                </div>
+              </>
+            ) : (
+              <div className="ep-row" style={{ gap: 8 }}>
+                <Link to="/login" style={{ flex: 1 }}><Button variant="secondary" style={{ width: '100%' }}>Đăng nhập</Button></Link>
+                <Link to="/register" style={{ flex: 1 }}><Button style={{ width: '100%' }}>Học miễn phí</Button></Link>
+              </div>
+            )}
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

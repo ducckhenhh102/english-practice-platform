@@ -375,7 +375,7 @@ export function ExamsPage() {
 
     return (
       <div className="ep-container ep-stack" style={{ gap: 16 }}>
-        <Card className="ep-between" style={{ flexWrap: 'wrap', gap: 12, position: 'sticky', top: 68, zIndex: 10 }}>
+        <Card className="ep-between ep-exam-topbar" style={{ flexWrap: 'wrap', gap: 12 }}>
           <div className="ep-stack" style={{ gap: 4 }}>
             <div style={{ fontWeight: 700, fontSize: 16 }}>{activeExam.title}</div>
             <div className="ep-row" style={{ gap: 6, flexWrap: 'wrap' }}>
@@ -551,7 +551,7 @@ export function ExamsPage() {
           </Card>
 
           {/* Cột phải: Phiếu trả lời (Answer Sheet) */}
-          <Card className="ep-stack" style={{ gap: 12, position: 'sticky', top: 144 }}>
+          <Card className="ep-stack ep-exam-sidebar" style={{ gap: 12 }}>
             <div className="ep-between">
               <strong style={{ fontSize: 14 }}>Phiếu trả lời</strong>
               <span className="ep-muted" style={{ fontSize: 12.5 }}>{answeredCount}/{qs.length} câu</span>
@@ -667,7 +667,7 @@ export function ExamsPage() {
       <div className="ep-between" style={{ flexWrap: 'wrap', gap: 12 }}>
         <input
           className="ep-input"
-          style={{ maxWidth: 340 }}
+          style={{ width: '100%', maxWidth: 340 }}
           placeholder="Tìm theo tên đề (ETS, Economy, Hacker, Part 5...)"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
@@ -720,25 +720,27 @@ export function ExamsPage() {
       {user && attempts.length > 0 && (
         <Card className="ep-stack" style={{ gap: 12 }}>
           <h3 style={{ margin: 0 }}>Lịch sử thi TOEIC gần đây</h3>
-          <table className="ep-table">
-            <thead>
-              <tr><th>Đề thi</th><th>Số câu đúng</th><th>Tỉ lệ</th><th>Ngày thi</th></tr>
-            </thead>
-            <tbody>
-              {attempts.map((a) => {
-                const examId = a.source.slice(6);
-                const pct = a.total ? Math.round((a.score / a.total) * 100) : 0;
-                return (
-                  <tr key={a.id}>
-                    <td>{examTitleMap[examId] || examId}</td>
-                    <td><strong>{a.score}/{a.total}</strong></td>
-                    <td>{pct}%</td>
-                    <td>{new Date(a.createdAt).toLocaleString('vi-VN')}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <div className="ep-table-wrap">
+            <table className="ep-table">
+              <thead>
+                <tr><th>Đề thi</th><th>Số câu đúng</th><th>Tỉ lệ</th><th>Ngày thi</th></tr>
+              </thead>
+              <tbody>
+                {attempts.map((a) => {
+                  const examId = a.source.slice(6);
+                  const pct = a.total ? Math.round((a.score / a.total) * 100) : 0;
+                  return (
+                    <tr key={a.id}>
+                      <td>{examTitleMap[examId] || examId}</td>
+                      <td><strong>{a.score}/{a.total}</strong></td>
+                      <td>{pct}%</td>
+                      <td>{new Date(a.createdAt).toLocaleString('vi-VN')}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </Card>
       )}
     </div>

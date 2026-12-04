@@ -68,17 +68,19 @@ export function ProfilePage() {
       <Card>
         <h3 style={{ marginTop: 0 }}>Lịch sử đơn hàng</h3>
         {orders.length === 0 ? <div className="ep-muted">Chưa có đơn hàng nào.</div> : (
-          <table className="ep-table">
-            <thead><tr><th>Mã đơn</th><th>Gói</th><th>Số tiền</th><th>Trạng thái</th><th>Ngày</th></tr></thead>
-            <tbody>
-              {orders.map((o) => (
-                <tr key={o.code}>
-                  <td>{o.code}</td><td>{o.plan.name}</td><td>{formatVnd(o.amountVnd)}</td>
-                  <td>{o.status}</td><td>{new Date(o.createdAt).toLocaleDateString('vi-VN')}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="ep-table-wrap">
+            <table className="ep-table">
+              <thead><tr><th>Mã đơn</th><th>Gói</th><th>Số tiền</th><th>Trạng thái</th><th>Ngày</th></tr></thead>
+              <tbody>
+                {orders.map((o) => (
+                  <tr key={o.code}>
+                    <td>{o.code}</td><td>{o.plan.name}</td><td>{formatVnd(o.amountVnd)}</td>
+                    <td>{o.status}</td><td>{new Date(o.createdAt).toLocaleDateString('vi-VN')}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </Card>
 

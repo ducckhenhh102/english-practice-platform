@@ -37,6 +37,11 @@
 
 * { box-sizing: border-box; }
 
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 body {
   margin: 0;
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -61,8 +66,8 @@ a:hover { text-decoration: none; }
 .ep-container { max-width: 1140px; margin: 0 auto; padding: 32px 20px 56px; }
 .ep-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .ep-between { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-.ep-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-.ep-grid-4 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.ep-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+.ep-grid-4 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .ep-stack { display: flex; flex-direction: column; gap: 14px; }
 
 /* ───── Card & Surface ───── */
@@ -286,6 +291,7 @@ a:hover { text-decoration: none; }
 }
 .ep-callout-warn { border-left-color: var(--warning); background: var(--warning-soft); }
 
+.ep-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .ep-table { width: 100%; border-collapse: collapse; font-size: 14px; border-radius: 10px; overflow: hidden; }
 .ep-table th, .ep-table td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); }
 .ep-table th { font-weight: 700; color: var(--text); font-size: 13px; background: var(--surface-2); }
@@ -340,10 +346,79 @@ a:hover { text-decoration: none; }
   color: #e0e7ff; font-weight: 600; font-size: 13px;
 }
 .ep-badge-danger { background: var(--danger-soft); color: var(--danger); }
+.ep-exam-topbar { position: sticky; top: 68px; z-index: 10; }
+.ep-exam-sidebar { position: sticky; top: 144px; }
 .ep-exam-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 290px;
   gap: 18px;
   align-items: start;
 }
-@media (max-width: 860px) { .ep-exam-layout { grid-template-columns: 1fr; } }
+
+/* ───── Mobile Responsive Navigation & Layout ───── */
+.ep-nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+}
+.ep-nav-desktop-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ep-nav-mobile-actions { display: none; align-items: center; gap: 8px; }
+.ep-nav-mobile-drawer { display: none; }
+
+@media (max-width: 860px) {
+  .ep-exam-layout { grid-template-columns: 1fr; }
+  .ep-exam-topbar, .ep-exam-sidebar { position: static; }
+  .ep-nav-links, .ep-nav-desktop-actions { display: none; }
+  .ep-nav-toggle { display: inline-flex; }
+  .ep-nav-mobile-actions { display: flex; }
+  .ep-nav-mobile-drawer {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 1140px;
+    margin: 10px auto 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .ep-nav-mobile-drawer a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 14.5px;
+  }
+  .ep-nav-mobile-drawer a.active {
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+}
+
+@media (max-width: 640px) {
+  .ep-nav { padding: 10px 14px; }
+  .ep-container { padding: 16px 14px 36px; }
+  .ep-card { padding: 16px; border-radius: 14px; }
+  .ep-hero { padding: 24px 18px; border-radius: 18px; }
+  .ep-hero h1 { font-size: 26px !important; line-height: 1.24 !important; }
+  .ep-grid { grid-template-columns: 1fr; }
+  .ep-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ep-btn { min-height: 40px; }
+  .ep-btn-sm { min-height: 36px; }
+  .ep-option { padding: 11px 12px; font-size: 14px; }
+  .ep-table th, .ep-table td { padding: 9px 10px; font-size: 13px; white-space: nowrap; }
+  .ep-tabs { width: 100%; }
+  .ep-tab { padding: 7px 11px; font-size: 13px; }
+  .ep-footer { margin-top: 40px; padding: 32px 16px 22px; }
+}
+
+@media (max-width: 400px) {
+  .ep-grid-4 { grid-template-columns: 1fr; }
+}
