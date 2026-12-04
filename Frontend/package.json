@@ -1,0 +1,13 @@
+{
+  "name": "english-practice-frontend",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:user": "npm run dev -w apps/user",
+    "dev:admin": "npm run dev -w apps/admin",
+    "build": "npm run build -w apps/user && npm run build -w apps/admin"
+  }
+}

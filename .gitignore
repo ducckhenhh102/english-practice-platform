@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.next/
+coverage/
+.env
+.env.local
+*.log
+.DS_Store
+Backend/uploads/
+Infra/.env
+Media/
+Prepare 2e*/

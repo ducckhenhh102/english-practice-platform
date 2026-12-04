@@ -1,0 +1,101 @@
+name: english-practice
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-english}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-english}
+      POSTGRES_DB: ${POSTGRES_DB:-english}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-english}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - miniodata:/data
+
+  createbuckets:
+    image: minio/mc:latest
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "
+      sleep 5;
+      mc alias set local http://minio:9000 $${MINIO_ROOT_USER:-minioadmin} $${MINIO_ROOT_PASSWORD:-minioadmin};
+      mc mb -p local/english-media;
+      mc anonymous set download local/english-media;
+      exit 0;
+      "
+
+  api:
+    build: ../Backend
+    profiles: ["full"]
+    env_file: ../Backend/.env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-english}:${POSTGRES_PASSWORD:-english}@postgres:5432/${POSTGRES_DB:-english}
+      REDIS_URL: redis://redis:6379
+      MINIO_ENDPOINT: minio
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "4000:4000"
+
+  frontend-user:
+    build:
+      context: ../Frontend
+      dockerfile: apps/user/Dockerfile
+    profiles: ["full"]
+    ports:
+      - "8080:80"
+
+  frontend-admin:
+    build:
+      context: ../Frontend
+      dockerfile: apps/admin/Dockerfile
+    profiles: ["full"]
+    ports:
+      - "8081:80"
+
+  gateway:
+    image: nginx:1.27-alpine
+    profiles: ["full"]
+    volumes:
+      - ./nginx/gateway.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - api
+      - frontend-user
+      - frontend-admin
+    ports:
+      - "80:80"
+
+volumes:
+  pgdata:
+  miniodata:
