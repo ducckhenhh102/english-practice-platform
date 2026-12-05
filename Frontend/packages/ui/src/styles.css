@@ -373,12 +373,34 @@ a:hover { text-decoration: none; }
 .ep-nav-mobile-actions { display: none; align-items: center; gap: 8px; }
 .ep-nav-mobile-drawer { display: none; }
 
+.ep-admin-subnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ep-admin-subnav a {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  transition: all 0.15s;
+}
+.ep-admin-subnav a:hover { color: var(--text); background: var(--surface-2); }
+.ep-admin-subnav a.active { color: var(--primary); background: var(--primary-soft); }
+
+.ep-mobile-only { display: none; }
+.ep-desktop-only { display: block; }
+
 @media (max-width: 860px) {
   .ep-exam-layout { grid-template-columns: 1fr; }
   .ep-exam-topbar, .ep-exam-sidebar { position: static; }
-  .ep-nav-links, .ep-nav-desktop-actions { display: none; }
+  .ep-nav .ep-nav-links, .ep-nav-desktop-actions { display: none; }
   .ep-nav-toggle { display: inline-flex; }
   .ep-nav-mobile-actions { display: flex; }
+  .ep-mobile-only { display: flex; }
+  .ep-desktop-only { display: none; }
   .ep-nav-mobile-drawer {
     display: flex;
     flex-direction: column;

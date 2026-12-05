@@ -32,7 +32,7 @@ function Shell() {
               <span className="ep-brand-mark">AD</span>
               <span>EnglishPath Admin <span className="ep-muted" style={{ fontSize: 12 }}>A1→B2</span></span>
             </span>
-            <nav className="ep-nav-links">
+            <nav className="ep-admin-subnav">
               {isAdmin(user) && <NavLink to="/" end>Tổng quan</NavLink>}
               {isAdmin(user) && <NavLink to="/users">Người dùng</NavLink>}
               <NavLink to="/topics">Từ vựng</NavLink>

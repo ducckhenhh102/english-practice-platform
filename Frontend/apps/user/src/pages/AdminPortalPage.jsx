@@ -31,7 +31,7 @@ export function AdminPortalPage() {
         <div className="ep-between" style={{ flexWrap: 'wrap', gap: 12 }}>
           <div className="ep-row" style={{ gap: 12, flexWrap: 'wrap' }}>
             <span className="ep-badge ep-badge-premium">⚡ Quản trị hệ thống ({user.role})</span>
-            <nav className="ep-nav-links">
+            <nav className="ep-admin-subnav">
               {isAdmin(user) && <NavLink to="/admin" end>Tổng quan</NavLink>}
               {isAdmin(user) && <NavLink to="/admin/users">Người dùng & Phân quyền</NavLink>}
               <NavLink to="/admin/topics">Từ vựng</NavLink>
