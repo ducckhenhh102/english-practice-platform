@@ -41,17 +41,17 @@ function GuestLanding() {
     <div className="ep-container ep-stack" style={{ gap: 34 }}>
       {/* Hero */}
       <section className="ep-hero">
-        <div style={{ maxWidth: 760 }}>
+        <div style={{ maxWidth: 780, margin: '0 auto', textAlign: 'center' }}>
           <span className="ep-badge" style={{ background: 'rgba(255,255,255,0.14)', color: '#e0e7ff', marginBottom: 14 }}>
             ✨ Lộ trình CEFR A1 → B1+ & Kho 60 Đề thi TOEIC Online
           </span>
-          <h1 style={{ fontSize: 40, lineHeight: 1.16, margin: '0 0 14px', letterSpacing: '-0.03em' }}>
+          <h1 style={{ fontSize: 40, lineHeight: 1.18, margin: '0 0 14px', letterSpacing: '-0.03em' }}>
             Học Tiếng Anh bài bản từ mất gốc đến giao tiếp & TOEIC 990
           </h1>
-          <p className="ep-muted" style={{ fontSize: 16, marginBottom: 24, lineHeight: 1.65 }}>
+          <p className="ep-muted" style={{ fontSize: 16, maxWidth: 660, margin: '0 auto 24px', lineHeight: 1.65 }}>
             Kết hợp <strong>100 Unit</strong> từ vựng – ngữ pháp – nghe – nói chuẩn Cambridge, thuật toán ôn tập thông minh <strong>SRS</strong> và phòng thi thử <strong>60 đề TOEIC</strong> chấm điểm tức thì.
           </p>
-          <div className="ep-row" style={{ gap: 12, flexWrap: 'wrap' }}>
+          <div className="ep-row" style={{ gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
             <Link to="/placement-test">
               <Button size="lg" style={{ background: '#10b981', boxShadow: '0 6px 18px rgba(16,185,129,0.35)' }}>
                 🎯 Test trình độ miễn phí
