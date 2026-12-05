@@ -78,7 +78,7 @@ export function ListeningRunner({ slug }) {
           <Card key={q.id} className="ep-stack" style={resItem ? { borderColor: resItem.isCorrect ? 'var(--success)' : 'var(--danger)' } : undefined}>
             <div className="ep-between">
               <span className="ep-badge ep-badge-primary">Câu {idx + 1}</span>
-              <audio controls preload="none" src={mediaUrl(q.audioUrl || detail.audioUrl)} style={{ height: 36, maxWidth: '100%' }} />
+              <audio controls preload="metadata" src={mediaUrl(q.audioUrl || detail.audioUrl)} style={{ height: 38, minWidth: 220, maxWidth: '100%' }} />
             </div>
 
             <div style={{ fontWeight: 700, fontSize: 16 }}>{q.prompt}</div>

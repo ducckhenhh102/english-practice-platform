@@ -67,23 +67,63 @@ export function formatVnd(amount) {
   return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount || 0);
 }
 
-export function speakEnglish(text, audioUrl) {
-  if (audioUrl) {
-    const audio = new Audio(mediaUrl(audioUrl));
-    audio.play().catch(() => speakFallback(text));
-    return;
+let activeAudio = null;
+let speechTimer = null;
+
+export function stopSpeech() {
+  if (speechTimer) {
+    clearTimeout(speechTimer);
+    speechTimer = null;
   }
-  speakFallback(text);
+  if (activeAudio) {
+    try { activeAudio.pause(); activeAudio.currentTime = 0; } catch {}
+    activeAudio = null;
+  }
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
 }
 
-function speakFallback(text) {
-  if (typeof window !== 'undefined' && 'speechSynthesis' in window && text) {
-    window.speechSynthesis.cancel();
+export function speakTts(text, { rate = 0.95, onEnd, onError } = {}) {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window) || !text) {
+    onError?.();
+    return;
+  }
+  const synth = window.speechSynthesis;
+  const run = () => {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'en-US';
-    u.rate = 0.95;
-    window.speechSynthesis.speak(u);
+    u.rate = rate;
+    const voices = synth.getVoices ? synth.getVoices() : [];
+    const enVoice = voices.find((v) => v.lang === 'en-US') || voices.find((v) => v.lang?.startsWith('en'));
+    if (enVoice) u.voice = enVoice;
+    u.onend = () => { window.__epUtterance = null; onEnd?.(); };
+    u.onerror = () => { window.__epUtterance = null; onError?.(); };
+    // Giữ tham chiếu tránh Chrome Android tự thu hồi rác giữa chừng
+    window.__epUtterance = u;
+    if (synth.paused) synth.resume();
+    synth.speak(u);
+  };
+
+  if (synth.speaking || synth.pending) {
+    synth.cancel();
+    if (speechTimer) clearTimeout(speechTimer);
+    speechTimer = setTimeout(() => { speechTimer = null; run(); }, 60);
+  } else {
+    run();
   }
+}
+
+export function speakEnglish(text, audioUrl) {
+  stopSpeech();
+  if (audioUrl) {
+    const audio = new Audio(mediaUrl(audioUrl));
+    audio.preload = 'auto';
+    activeAudio = audio;
+    audio.play().catch(() => speakTts(text));
+    return;
+  }
+  speakTts(text);
 }
 
 /** Phát âm từ hoặc câu ví dụ: ưu tiên file audio thật (`audioUrl`), dự phòng Web Speech API. */

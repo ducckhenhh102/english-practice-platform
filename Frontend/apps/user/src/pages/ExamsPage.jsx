@@ -1,18 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Alert, Button, Card, ProgressBar, Spinner, api, useAuth } from '@ep/ui';
+import { Alert, Button, Card, ProgressBar, Spinner, api, speakTts, stopSpeech, useAuth } from '@ep/ui';
 
 function formatTime(sec) {
   const s = Math.max(0, sec);
   const m = Math.floor(s / 60);
   const rem = s % 60;
   return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
-}
-
-function stopSpeech() {
-  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-  }
 }
 
 function ToeicAudioPlayer({ script, label }) {
@@ -22,20 +16,17 @@ function ToeicAudioPlayer({ script, label }) {
   useEffect(() => () => stopSpeech(), [script]);
 
   function togglePlay() {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
     if (playing) {
       stopSpeech();
       setPlaying(false);
       return;
     }
-    stopSpeech();
-    const u = new SpeechSynthesisUtterance(script);
-    u.lang = 'en-US';
-    u.rate = rate;
-    u.onend = () => setPlaying(false);
-    u.onerror = () => setPlaying(false);
     setPlaying(true);
-    window.speechSynthesis.speak(u);
+    speakTts(script, {
+      rate,
+      onEnd: () => setPlaying(false),
+      onError: () => setPlaying(false),
+    });
   }
 
   return (
