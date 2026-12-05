@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  AudioButton, Button, CEFR_LEVELS, Card, LevelBadge, ProgressBar, Spinner, api, hasPremium, speakEnglish, useAuth,
+  Button, CEFR_LEVELS, Card, LevelBadge, ProgressBar, Spinner, api, hasPremium, useAuth,
 } from '@ep/ui';
 
 function StatTile({ icon, iconBg, iconColor, label, value, sub, action }) {
@@ -33,7 +33,6 @@ function StatTile({ icon, iconBg, iconColor, label, value, sub, action }) {
 }
 
 function GuestLanding() {
-  const [flipped, setFlipped] = useState(false);
   const [demoAnswer, setDemoAnswer] = useState(null);
 
   const coreLevels = CEFR_LEVELS.filter((lv) => lv.code !== 'B2');
@@ -42,72 +41,30 @@ function GuestLanding() {
     <div className="ep-container ep-stack" style={{ gap: 34 }}>
       {/* Hero */}
       <section className="ep-hero">
-        <div className="ep-between" style={{ alignItems: 'center', gap: 32, flexWrap: 'wrap' }}>
-          <div style={{ flex: '1 1 460px', maxWidth: 620 }}>
-            <span className="ep-badge" style={{ background: 'rgba(255,255,255,0.14)', color: '#e0e7ff', marginBottom: 14 }}>
-              ✨ Lộ trình CEFR A1 → B1+ & Kho 60 Đề thi TOEIC Online
-            </span>
-            <h1 style={{ fontSize: 40, lineHeight: 1.16, margin: '0 0 14px', letterSpacing: '-0.03em' }}>
-              Học Tiếng Anh bài bản từ mất gốc đến giao tiếp & TOEIC 990
-            </h1>
-            <p className="ep-muted" style={{ fontSize: 16, marginBottom: 24, lineHeight: 1.65 }}>
-              Kết hợp <strong>100 Unit</strong> từ vựng – ngữ pháp – nghe – nói chuẩn Cambridge, thuật toán ôn tập thông minh <strong>SRS</strong> và phòng thi thử <strong>60 đề TOEIC</strong> chấm điểm tức thì.
-            </p>
-            <div className="ep-row" style={{ gap: 12, flexWrap: 'wrap' }}>
-              <Link to="/placement-test">
-                <Button size="lg" style={{ background: '#10b981', boxShadow: '0 6px 18px rgba(16,185,129,0.35)' }}>
-                  🎯 Test trình độ miễn phí
-                </Button>
-              </Link>
-              <Link to="/exams">
-                <Button size="lg" style={{ background: 'rgba(255,255,255,0.16)', borderColor: 'rgba(255,255,255,0.28)', boxShadow: 'none' }}>
-                  📝 Thi thử TOEIC (60 đề)
-                </Button>
-              </Link>
-              <Link to="/register">
-                <Button size="lg" variant="secondary">Tạo tài khoản</Button>
-              </Link>
-            </div>
-          </div>
-
-          {/* Mini Demo Flashcard */}
-          <div
-            onClick={() => { setFlipped((f) => !f); speakEnglish('achievement'); }}
-            style={{
-              flex: '1 1 280px',
-              maxWidth: 350,
-              background: 'rgba(255,255,255,0.98)',
-              color: 'var(--text)',
-              borderRadius: 20,
-              padding: 24,
-              cursor: 'pointer',
-              boxShadow: '0 22px 44px rgba(0,0,0,0.28)',
-              border: '1px solid rgba(255,255,255,0.4)',
-            }}
-          >
-            <div className="ep-between" style={{ marginBottom: 12 }}>
-              <LevelBadge level="B1" showName />
-              <span className="ep-muted" style={{ fontSize: 12 }}>Chạm để lật thẻ ↻</span>
-            </div>
-            {!flipped ? (
-              <div style={{ padding: '16px 0', textAlign: 'center' }}>
-                <div style={{ fontSize: 30, fontWeight: 800, letterSpacing: '-0.02em' }}>achievement</div>
-                <div className="ep-muted" style={{ marginTop: 4 }}>/əˈtʃiːv.mənt/ · danh từ</div>
-                <div style={{ marginTop: 14 }}>
-                  <AudioButton text="achievement" label="Nghe phát âm" />
-                </div>
-              </div>
-            ) : (
-              <div style={{ padding: '12px 0' }}>
-                <div style={{ fontSize: 22, fontWeight: 800, color: 'var(--primary)' }}>thành tựu, đạt được</div>
-                <div className="ep-muted" style={{ fontSize: 13.5, marginTop: 8, lineHeight: 1.55 }}>
-                  <em>"Winning the music prize was a huge achievement."</em>
-                </div>
-                <div className="ep-muted" style={{ fontSize: 12.5, marginTop: 4 }}>
-                  Giành giải âm nhạc là một thành tựu lớn.
-                </div>
-              </div>
-            )}
+        <div style={{ maxWidth: 760 }}>
+          <span className="ep-badge" style={{ background: 'rgba(255,255,255,0.14)', color: '#e0e7ff', marginBottom: 14 }}>
+            ✨ Lộ trình CEFR A1 → B1+ & Kho 60 Đề thi TOEIC Online
+          </span>
+          <h1 style={{ fontSize: 40, lineHeight: 1.16, margin: '0 0 14px', letterSpacing: '-0.03em' }}>
+            Học Tiếng Anh bài bản từ mất gốc đến giao tiếp & TOEIC 990
+          </h1>
+          <p className="ep-muted" style={{ fontSize: 16, marginBottom: 24, lineHeight: 1.65 }}>
+            Kết hợp <strong>100 Unit</strong> từ vựng – ngữ pháp – nghe – nói chuẩn Cambridge, thuật toán ôn tập thông minh <strong>SRS</strong> và phòng thi thử <strong>60 đề TOEIC</strong> chấm điểm tức thì.
+          </p>
+          <div className="ep-row" style={{ gap: 12, flexWrap: 'wrap' }}>
+            <Link to="/placement-test">
+              <Button size="lg" style={{ background: '#10b981', boxShadow: '0 6px 18px rgba(16,185,129,0.35)' }}>
+                🎯 Test trình độ miễn phí
+              </Button>
+            </Link>
+            <Link to="/exams">
+              <Button size="lg" style={{ background: 'rgba(255,255,255,0.16)', borderColor: 'rgba(255,255,255,0.28)', boxShadow: 'none' }}>
+                📝 Thi thử TOEIC (60 đề)
+              </Button>
+            </Link>
+            <Link to="/register">
+              <Button size="lg" variant="secondary">Tạo tài khoản</Button>
+            </Link>
           </div>
         </div>
       </section>
